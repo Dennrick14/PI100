@@ -33,7 +33,7 @@
     <a class="brand" href="#home" style="text-decoration:none">PI 100 <span>·</span> CREATIVE RESPONSE</a>
     <button class="menu" id="menu" aria-label="Toggle navigation">MENU</button>
     <div class="nav-links" id="navLinks">
-      <button class="active" data-tab="discussions">Main Discussions</button><button data-tab="quiz">Quiz / Game</button><button data-tab="profile">My Profile</button><button data-tab="sources">Sources</button>
+      <button class="active" data-tab="discussions">Main Discussions</button><button data-tab="quiz">Quiz</button><button data-tab="profile">My Profile</button><button data-tab="sources">Sources</button>
     </div>
   </nav>
   <main>
@@ -118,7 +118,7 @@
 
     <section class="tab-panel" id="tab-quiz">
       <div class="tab-intro"><div class="kicker">Test your understanding</div><h1>Rizal challenge</h1><p class="lead">Answer questions about Rizal's life, novels, and ideas. See your score at the end.</p></div>
-      <div class="quiz-wrap"><div class="quiz-controls"><span class="quiz-score" id="quiz-progress">Question 1 of 8</span><span class="quiz-score" id="quiz-score">Score: 0</span></div><div class="quiz-card"><p class="quiz-question" id="quiz-question"></p><div class="quiz-options" id="quiz-options"></div><p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p><div class="quiz-controls"><span id="quiz-explanation" style="color:var(--muted);font-size:13px"></span><button id="quiz-next" disabled>Next question</button></div></div></div>
+      <div class="quiz-wrap"><div class="quiz-controls"><span class="quiz-score" id="quiz-progress">Question 1 of 10</span><span class="quiz-score" id="quiz-score">Score: 0</span></div><div class="quiz-card"><p class="quiz-question" id="quiz-question"></p><div class="quiz-options" id="quiz-options"></div><p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p><div class="quiz-controls"><span id="quiz-explanation" style="color:var(--muted);font-size:13px"></span><button id="quiz-next" disabled>Next question</button></div></div></div>
     </section>
 
     <section class="tab-panel" id="tab-profile">
@@ -155,22 +155,63 @@
     tabButtons.forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.remove('active'));tabButtons.forEach(item=>item.classList.remove('active'));document.getElementById('tab-'+button.dataset.tab).classList.add('active');button.classList.add('active');links.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}));
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
     document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
-    const questions=[
+    const questionBank=[
       {q:'In which year was José Rizal born?',a:['1856','1861','1872','1887'],c:1,e:'Rizal was born on June 19, 1861, in Calamba, Laguna.'},
       {q:'Which event deeply affected the political consciousness of Rizal’s generation in 1872?',a:['The execution of GOMBURZA','The founding of La Liga Filipina','The publication of Noli Me Tangere','The Cry of Pugad Lawin'],c:0,e:'The execution of Fathers Gómez, Burgos, and Zamora became a defining event.'},
       {q:'Where was Noli Me Tangere first published in 1887?',a:['Madrid','Paris','Berlin','Ghent'],c:2,e:'Noli Me Tangere was published in Berlin in 1887.'},
-      {q:'Who is the central character who returns as Simoun in El Filibusterismo?',a:['Basilio','Crisóstomo Ibarra','Isagani','Elias'],c:1,e:'Ibarra returns in the sequel under the identity of Simoun.'},
+      {q:'Who returns as Simoun in El Filibusterismo?',a:['Basilio','Crisóstomo Ibarra','Isagani','Elias'],c:1,e:'Ibarra returns in the sequel under the identity of Simoun.'},
       {q:'What civic organization did Rizal establish in 1892?',a:['Katipunan','La Solidaridad','La Liga Filipina','Propaganda Movement'],c:2,e:'Rizal founded La Liga Filipina in Manila in July 1892.'},
       {q:'Where was Rizal exiled from 1892 to 1896?',a:['Cebu','Dapitan','Hong Kong','Madrid'],c:1,e:'Rizal spent his years of exile in Dapitan, Mindanao.'},
-      {q:'Which statement best describes Rizal’s position toward the 1896 Katipunan uprising?',a:['He led the uprising','He supported immediate armed revolt','He opposed it as premature','He became president of the Katipunan'],c:2,e:'Rizal denied involvement and considered the uprising premature.'},
-      {q:'What is the key distinction in this project’s central argument?',a:['Rizal wrote no political works','Rizal personally led the revolution','Rizal’s reformist methods differed from the revolutionary influence of his writings','Rizal rejected education as a path to change'],c:2,e:'His preferred methods were reformist, while his writings helped shape revolutionary nationalism.'}
+      {q:'Which statement best describes Rizal’s position toward the 1896 Katipunan uprising?',a:['He led the uprising','He supported immediate armed revolt','He opposed it as premature','He became president of the Katipunan'],c:2,e:'Rizal considered the uprising premature and did not advocate armed revolt.'},
+      {q:'What is the key distinction in this project’s central argument?',a:['Rizal wrote no political works','Rizal personally led the revolution','His reformist methods differed from the revolutionary influence of his writings','He rejected education as a path to change'],c:2,e:'His preferred methods were reformist, while his writings helped shape revolutionary nationalism.'},
+      {q:'Who is the young man whose education and future are central to parts of El Filibusterismo?',a:['Basilio','Padre Salvi','Don Rafael','Tasio'],c:0,e:'Basilio, introduced in Noli, is a medical student in El Filibusterismo.'},
+      {q:'What does Ibarra hope to establish in Noli Me Tangere?',a:['A military academy','A school for the youth','A trading company','A newspaper in Spain'],c:1,e:'Ibarra’s school project represents his hope for peaceful social improvement through education.'},
+      {q:'Who helps Ibarra understand the suffering and injustice experienced by ordinary Filipinos?',a:['Simoun','Elias','Padre Damaso','Don Tiburcio'],c:1,e:'Elias serves as Ibarra’s counterpart and draws attention to deeper social injustice.'},
+      {q:'What is Simoun’s plan in El Filibusterismo primarily driven by?',a:['A desire to become a priest','A plan for peaceful elections','Revenge and the desire to overthrow the colonial order','A wish to return to Europe'],c:2,e:'Simoun seeks revenge and attempts to provoke a violent uprising.'},
+      {q:'Which object is central to Simoun’s failed plot during the wedding celebration?',a:['A letter','A lamp','A book','A bell'],c:1,e:'The lamp conceals the explosive device intended to trigger Simoun’s plan.'},
+      {q:'Who delivers the final reflections to Simoun in El Filibusterismo?',a:['Padre Florentino','Basilio','Isagani','Captain Tiago'],c:0,e:'Padre Florentino’s conversation with the dying Simoun frames the novel’s moral conclusion.'},
+      {q:'What newspaper was associated with the Filipino reform campaign in Spain?',a:['La Solidaridad','Kalayaan','Diariong Tagalog','El Renacimiento'],c:0,e:'La Solidaridad became the key publication of the Propaganda Movement.'},
+      {q:'What was the main goal of the Propaganda Movement?',a:['Immediate independence through armed revolt','Reforms and equal rights under Spanish rule','Restoration of the precolonial monarchy','Establishment of a new religious order'],c:1,e:'The movement sought political and social reforms, representation, and equality.'},
+      {q:'In what year was El Filibusterismo published?',a:['1887','1889','1891','1896'],c:2,e:'El Filibusterismo was published in Ghent in 1891.'},
+      {q:'What happened to La Liga Filipina shortly after its founding?',a:['It became the Spanish parliament','Rizal was arrested and exiled','It led an armed revolt','It moved its headquarters to Berlin'],c:1,e:'Rizal’s arrest and exile followed soon after the organization was founded.'},
+      {q:'Which description best captures the contrast between the two novels?',a:['Both avoid social criticism','Noli focuses on society’s ills while Fili presents a darker response to oppression','Noli is a biography and Fili is a history textbook','Fili takes place before Noli'],c:1,e:'The sequel presents a more disillusioned world and explores revenge, despair, and the consequences of oppression.'},
+      {q:'Why is it important to distinguish Rizal’s personal position from the later impact of his writings?',a:['They are unrelated to Philippine history','It prevents confusing his reformist methods with the revolutionary uses others made of his ideas','It proves his novels had no influence','It shows that he supported every revolutionary action'],c:1,e:'Rizal’s intentions and methods were not identical to the ways later generations interpreted and acted on his work.'}
     ];
-    let qi=0,score=0,answered=false;
+    let gameQuestions=[],qi=0,score=0,answered=false,finished=false;
     const qEl=document.getElementById('quiz-question'),opts=document.getElementById('quiz-options'),feedback=document.getElementById('quiz-feedback'),explanation=document.getElementById('quiz-explanation'),next=document.getElementById('quiz-next');
-    function renderQuestion(){const item=questions[qi];answered=false;document.getElementById('quiz-progress').textContent='Question '+(qi+1)+' of '+questions.length;document.getElementById('quiz-score').textContent='Score: '+score;qEl.textContent=item.q;opts.innerHTML='';feedback.textContent='';explanation.textContent='';next.disabled=true;next.textContent=qi===questions.length-1?'See results':'Next question';item.a.forEach((answer,index)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+index)+'. '+answer;b.addEventListener('click',()=>chooseAnswer(index));opts.appendChild(b);});}
-    function chooseAnswer(index){if(answered)return;answered=true;const item=questions[qi];[...opts.children].forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});if(index===item.c){score++;feedback.textContent='That’s right!';}else{feedback.textContent='Not quite. The correct answer is '+item.a[item.c]+'.';}explanation.textContent=item.e;document.getElementById('quiz-score').textContent='Score: '+score;next.disabled=false;}
-    next.addEventListener('click',()=>{if(!answered)return;if(qi<questions.length-1){qi++;renderQuestion();}else{qEl.textContent='You completed the Rizal challenge!';opts.innerHTML='';feedback.textContent='Your final score: '+score+' out of '+questions.length+'.';explanation.textContent=score>=7?'Excellent work. You have a strong grasp of the key ideas.':score>=5?'Good effort. Review the discussions to strengthen your understanding.':'Keep exploring the discussions and give it another try.';next.textContent='Play again';next.disabled=false;next.onclick=()=>{qi=0;score=0;next.onclick=null;renderQuestion();};}});
-    renderQuestion();
+    function startGame(){
+      gameQuestions=[...questionBank];
+      for(let i=gameQuestions.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gameQuestions[i],gameQuestions[j]]=[gameQuestions[j],gameQuestions[i]];}
+      gameQuestions=gameQuestions.slice(0,10);
+      qi=0;score=0;finished=false;renderQuestion();
+    }
+    function renderQuestion(){
+      const item=gameQuestions[qi];answered=false;
+      document.getElementById('quiz-progress').textContent='Question '+(qi+1)+' of 10';
+      document.getElementById('quiz-score').textContent='Score: '+score;
+      qEl.textContent=item.q;opts.innerHTML='';feedback.textContent='';explanation.textContent='';
+      next.disabled=true;next.textContent=qi===9?'See results':'Next question';
+      item.a.forEach((answer,index)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+index)+'. '+answer;b.addEventListener('click',()=>chooseAnswer(index));opts.appendChild(b);});
+    }
+    function chooseAnswer(index){
+      if(answered||finished)return;answered=true;const item=gameQuestions[qi];
+      [...opts.children].forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});
+      if(index===item.c){score++;feedback.textContent='That’s right!';}else{feedback.textContent='Not quite. The correct answer is '+item.a[item.c]+'.';}
+      explanation.textContent=item.e;document.getElementById('quiz-score').textContent='Score: '+score;next.disabled=false;
+    }
+    next.addEventListener('click',()=>{
+      if(finished){startGame();return;}
+      if(!answered)return;
+      if(qi<9){qi++;renderQuestion();}
+      else{
+        finished=true;qEl.textContent='You completed the Rizal challenge!';
+        opts.innerHTML='';feedback.textContent='Your final score: '+score+' out of 10.';
+        explanation.textContent=score>=9?'Excellent work. You have a strong grasp of the key ideas.':score>=6?'Good effort. Review the discussions to strengthen your understanding.':'Keep exploring the discussions and give it another try.';
+        document.getElementById('quiz-progress').textContent='Quiz complete';
+        next.textContent='Play again';next.disabled=false;
+      }
+    });
+    startGame();
   </script>
 </body>
 </html>
