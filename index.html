@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive biography exploring José Rizal's life, novels, reformist ideals, and revolutionary legacy.">
+  <meta name="theme-color" content="#171b18">
+  <title>José Rizal | From Reformist to Revolutionary Influence</title>
+  <style>
+    :root{--ink:#171b18;--paper:#f4f0e7;--cream:#e9e1d2;--red:#8f342d;--gold:#b58b4b;--muted:#6c6b62;--line:rgba(23,27,24,.16);--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit}button{font:inherit}.progress{position:fixed;z-index:30;top:0;left:0;height:3px;width:0;background:var(--gold)}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(23,27,24,.96);color:#f4f0e7;display:flex;align-items:center;justify-content:space-between;padding:13px max(5vw,22px);gap:24px}.brand{font-family:var(--serif);font-size:18px;letter-spacing:.08em;white-space:nowrap}.brand span{color:#d5b77e}.nav-links{display:flex;gap:22px;align-items:center}.nav-links a{text-decoration:none;color:#e5dfd2;font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.82}.nav-links a:hover{color:#d5b77e;opacity:1}.menu{display:none;background:none;border:1px solid #777;color:white;padding:7px 11px}
+    .hero{min-height:650px;background:linear-gradient(90deg,rgba(15,20,17,.94) 0%,rgba(15,20,17,.78) 48%,rgba(15,20,17,.38) 100%),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=85') center/cover;color:#f4f0e7;display:flex;align-items:center;padding:100px max(9vw,28px);position:relative;overflow:hidden}.hero:after{content:"1861 — 1896";position:absolute;right:5vw;bottom:28px;font:clamp(24px,4vw,54px) var(--serif);color:rgba(255,255,255,.18);letter-spacing:.08em}.hero-inner{max-width:780px}.eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:bold}.hero h1{font:clamp(48px,8vw,100px)/.98 var(--serif);font-weight:400;margin:22px 0}.hero h1 em{color:#d6b77e;font-weight:400}.hero p{max-width:620px;color:#e1ded5;font:18px/1.8 var(--serif)}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-block;text-decoration:none;padding:13px 20px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;border:1px solid #d2b77e;color:#f4f0e7}.btn.primary{background:#8f342d;border-color:#8f342d}.btn:hover{transform:translateY(-2px);transition:.2s}
+    .section{padding:100px max(9vw,26px)}.section.dark{background:var(--ink);color:var(--paper)}.section.red{background:#7d302b;color:#f7f0e6}.section-head{max-width:760px;margin-bottom:54px}.kicker{color:var(--red);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:bold}.dark .kicker,.red .kicker{color:#d8b97d}.section h2{font:clamp(36px,5vw,62px)/1.08 var(--serif);font-weight:400;margin:12px 0 18px}.lead{font:20px/1.7 var(--serif);color:var(--muted)}.dark .lead,.red .lead{color:#d7d1c5}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.copy p{margin:0 0 18px}.pullquote{font:clamp(24px,3vw,35px)/1.35 var(--serif);border-left:3px solid var(--gold);padding:6px 0 6px 25px;margin:28px 0;color:var(--red)}.dark .pullquote,.red .pullquote{color:#e3c78e}
+    .thesis{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}.thesis-card{padding:35px;border:1px solid var(--line);background:rgba(255,255,255,.28)}.thesis-card strong{display:block;font:28px var(--serif);margin-bottom:12px}.thesis-card p{color:var(--muted);margin:0}
+    .timeline{position:relative;max-width:950px;margin:0 auto}.timeline:before{content:"";position:absolute;left:110px;top:10px;bottom:10px;width:1px;background:rgba(213,183,126,.45)}.event{display:grid;grid-template-columns:90px 1fr;gap:44px;padding:0 0 42px;position:relative}.event:before{content:"";position:absolute;left:105px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(181,139,75,.15)}.year{text-align:right;color:#d8b97d;font:23px var(--serif)}.event h3{font:25px var(--serif);font-weight:400;margin:0 0 6px}.event p{margin:0;color:#d4d0c7;max-width:700px}.event small{display:block;color:#b7b1a5;margin-top:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+    .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.book{border:1px solid var(--line);padding:32px;position:relative;min-height:390px;background:#eee8dc}.book:nth-child(2){background:#e8ded0}.book .book-no{font:64px var(--serif);color:rgba(143,52,45,.2);position:absolute;right:25px;top:15px}.book h3{font:34px var(--serif);font-weight:400;margin:22px 0 6px}.book .date{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--red)}.book p{color:#5d5a53}.book ul{padding-left:18px;color:#5d5a53}.book li{margin:8px 0}
+    .scene-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.scene{background:var(--paper);padding:28px}.scene .tag{font-size:10px;text-transform:uppercase;letter-spacing:.17em;color:var(--red)}.scene h3{font:25px var(--serif);font-weight:400;margin:10px 0}.scene p{margin:0;color:#625f56}.scene .meaning{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink)}
+    .compare{width:100%;border-collapse:collapse;margin-top:30px}.compare th,.compare td{text-align:left;padding:17px;border-bottom:1px solid var(--line);vertical-align:top}.compare th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}.compare td{font-family:var(--serif);font-size:17px}
+    .question{background:#e9e1d2;padding:34px;border-left:4px solid var(--red);margin-top:36px}.question h3{font:28px var(--serif);font-weight:400;margin:0 0 10px}.question p{margin:0;color:#5e5b53}
+    .legacy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.legacy-item{border-top:1px solid rgba(255,255,255,.25);padding-top:20px}.legacy-item b{font:26px var(--serif);font-weight:400;color:#e0c58e}.legacy-item p{color:#d4d0c7;font-size:14px}
+    .sources{display:grid;grid-template-columns:1fr 1fr;gap:15px}.source{padding:18px 0;border-bottom:1px solid var(--line)}.source a{font:19px var(--serif);text-decoration:none}.source a:hover{color:var(--red);text-decoration:underline}.source p{font-size:13px;color:var(--muted);margin:5px 0}.source span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+    footer{background:#111512;color:#aaa;padding:28px max(9vw,26px);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer strong{color:#e4d9c5;font-family:var(--serif);font-size:16px;font-weight:400}
+    .fade{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.fade.visible{opacity:1;transform:none}
+    @media(max-width:800px){.nav-links{display:none;position:absolute;top:58px;left:0;right:0;background:#171b18;padding:20px 26px;flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.menu{display:block}.hero{min-height:590px;padding-top:80px;padding-bottom:90px}.section{padding:72px 25px}.grid2,.thesis,.book-grid,.sources{grid-template-columns:1fr}.legacy-grid{grid-template-columns:1fr}.scene-list{grid-template-columns:1fr}.timeline:before{left:72px}.event{grid-template-columns:55px 1fr;gap:35px}.event:before{left:67px}.year{font-size:18px}.compare th,.compare td{padding:12px 8px}.compare td{font-size:15px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav class="nav">
+    <a class="brand" href="#home" style="text-decoration:none">RIZAL<span>.</span>1861</a>
+    <button class="menu" id="menu" aria-label="Toggle navigation">MENU</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#argument">The Argument</a><a href="#life">Life</a><a href="#novels">The Novels</a><a href="#turning-point">The Turning Point</a><a href="#legacy">Legacy</a><a href="#sources">Sources</a>
+    </div>
+  </nav>
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">A biographical and literary journey · PI 100</div>
+      <h1>From <em>Reformist</em><br>to Revolutionary<br>Influence</h1>
+      <p>The story of José Rizal: how a doctor, writer, and reform advocate used words to expose injustice, awaken national consciousness, and help shape a revolution he did not call for.</p>
+      <div class="hero-actions"><a class="btn primary" href="#argument">Explore his story</a><a class="btn" href="#novels">Read the novels through history</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="argument">
+      <div class="section-head fade"><div class="kicker">01 · Central idea</div><h2>Did Rizal become a revolutionary?</h2><p class="lead">The answer depends on what we mean by revolution. Rizal's political methods remained largely reformist, but the impact of his ideas reached far beyond reform.</p></div>
+      <div class="thesis fade">
+        <div class="copy">
+          <p>José Rizal's life is often presented as a journey from peaceful reform to revolution. His novels became increasingly critical of colonial rule, and his experiences showed him how deeply injustice was embedded in Philippine society. Yet it would be misleading to say that he simply became an armed revolutionary.</p>
+          <p>Rizal sought equal rights, representation, education, and accountable government. He believed that Filipinos needed preparation, civic unity, and knowledge. When the Katipunan's armed uprising began, he opposed it as premature and denied involvement. Nevertheless, his writings helped readers imagine a community with shared grievances and a shared future.</p>
+          <div class="pullquote">He did not lead the revolution with a rifle. His words helped give a people reasons to demand a different future.</div>
+        </div>
+        <aside class="thesis-card"><strong>The distinction matters.</strong><p>This project traces two connected developments: the growing radicalism of Rizal's social criticism, and the revolutionary influence his work acquired among Filipinos. His personal political position and his historical impact are related, but they are not identical.</p></aside>
+      </div>
+    </section>
+
+    <section class="section dark" id="life">
+      <div class="section-head fade"><div class="kicker">02 · A life in context</div><h2>The making of José Rizal</h2><p class="lead">His political ideas did not emerge in isolation. Family, education, colonial discrimination, travel, and personal encounters shaped the man behind the novels.</p></div>
+      <div class="timeline">
+        <article class="event fade"><div class="year">1861</div><div><h3>Birth in Calamba, Laguna</h3><p>José Protacio Rizal Mercado y Alonso Realonda was born on June 19, 1861. He grew up in a literate family whose resources allowed him to pursue a formal education.</p><small>Early life · Calamba</small></div></article>
+        <article class="event fade"><div class="year">1872</div><div><h3>The execution of GOMBURZA</h3><p>The execution of Fathers Mariano Gómez, José Burgos, and Jacinto Zamora became a defining event in the political memory of the generation. Rizal later dedicated <em>El Filibusterismo</em> to their memory.</p><small>Colonial repression · National consciousness</small></div></article>
+        <article class="event fade"><div class="year">1882</div><div><h3>Leaving for Europe</h3><p>Rizal traveled to Spain to continue his studies. In Europe, he encountered liberal ideas, Filipino expatriates, and the reform campaign that became known as the Propaganda Movement.</p><small>Education · Propaganda Movement</small></div></article>
+        <article class="event fade"><div class="year">1887</div><div><h3><em>Noli Me Tangere</em> is published</h3><p>Published in Berlin, the novel exposed abuses in colonial society through fiction. Its characters and conflicts made social criticism accessible to readers and alarmed authorities.</p><small>Literary intervention · First novel</small></div></article>
+        <article class="event fade"><div class="year">1891</div><div><h3><em>El Filibusterismo</em> is published</h3><p>The sequel was darker and more urgent. Its portrait of Simoun's revenge plot examined what oppression can produce, while questioning whether violence can truly liberate a people.</p><small>Escalating critique · Second novel</small></div></article>
+        <article class="event fade"><div class="year">1892</div><div><h3>La Liga Filipina and exile</h3><p>Rizal founded La Liga Filipina, a civic association promoting unity and peaceful social improvement. He was arrested and deported to Dapitan shortly afterward.</p><small>Organizing · Dapitan exile</small></div></article>
+        <article class="event fade"><div class="year">1896</div><div><h3>Revolution, arrest, and execution</h3><p>While preparing to serve as a physician in Cuba, Rizal was arrested and accused of links to the revolution. He was tried and executed at Bagumbayan on December 30, 1896.</p><small>Final year · Martyrdom</small></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="novels">
+      <div class="section-head fade"><div class="kicker">03 · Literature as social criticism</div><h2>Two novels. A changing mood.</h2><p class="lead">Read together, <em>Noli Me Tangere</em> and <em>El Filibusterismo</em> reveal a sharper critique of colonial society. Their fictional worlds help us examine the conditions that made reform seem necessary and revolution imaginable.</p></div>
+      <div class="book-grid fade">
+        <article class="book"><div class="book-no">I</div><div class="date">Berlin · 1887</div><h3>Noli Me Tangere</h3><p><em>Touch Me Not</em> presents a society wounded by abuses of power, clerical influence, racial hierarchy, and the absence of justice. Crisóstomo Ibarra returns from Europe hoping to contribute to his community through education.</p><ul><li><b>Ibarra's school project:</b> education represents constructive reform and the hope of progress.</li><li><b>Don Rafael's persecution:</b> the fate of Ibarra's father exposes how power can deny ordinary people due process.</li><li><b>Elías and Ibarra:</b> their disagreements reveal the tension between gradual reform and urgent resistance.</li></ul><p><b>What it asks:</b> Can a deeply unjust system be corrected through peaceful improvement?</p></article>
+        <article class="book"><div class="book-no">II</div><div class="date">Ghent · 1891</div><h3>El Filibusterismo</h3><p><em>The Reign of Greed</em> returns to the world of the first novel with a darker atmosphere. Ibarra reappears as Simoun, a wealthy jeweler who seeks revenge and plans to destroy the ruling order.</p><ul><li><b>Simoun's conspiracy:</b> accumulated injustice has turned a reform-minded character toward violent retaliation.</li><li><b>The students' petition:</b> the campaign for an academy exposes how even modest reform can be blocked.</li><li><b>The lamp plot:</b> the planned explosion shows the moral danger of making innocent people instruments of revenge.</li><li><b>Padre Florentino's reflection:</b> the ending questions whether freedom can be built through hatred and corruption.</li></ul><p><b>What it asks:</b> If reform is repeatedly denied, what happens to the hope for peaceful change?</p></article>
+      </div>
+      <h3 style="font:28px var(--serif);font-weight:400;margin:58px 0 8px">A comparison of the novels</h3>
+      <table class="compare fade"><thead><tr><th>Element</th><th>Noli Me Tangere</th><th>El Filibusterismo</th></tr></thead><tbody>
+        <tr><td>Atmosphere</td><td>Satirical, exposing, and reform-oriented</td><td>Darker, bitter, and politically urgent</td></tr>
+        <tr><td>Central figure</td><td>Ibarra, who hopes to improve society</td><td>Simoun, Ibarra transformed by vengeance</td></tr>
+        <tr><td>Key concern</td><td>Abuses and the possibility of reform</td><td>What oppression can do to people and movements</td></tr>
+        <tr><td>Political question</td><td>Can the system be corrected?</td><td>Can violence create genuine liberation?</td></tr>
+      </tbody></table>
+      <div class="question fade"><h3>Important reading note</h3><p>Simoun is a fictional character, not a direct transcript of Rizal's political beliefs. The shift from Ibarra to Simoun dramatizes the consequences of oppression; it should not be treated as proof that Rizal personally adopted Simoun's revolutionary strategy.</p></div>
+    </section>
+
+    <section class="section red" id="turning-point">
+      <div class="section-head fade"><div class="kicker">04 · Beyond the novels</div><h2>From written criticism to civic action</h2><p class="lead">Rizal's response to injustice was not limited to literature. His return to the Philippines, the founding of La Liga Filipina, and his years in Dapitan show how he tried to put reform into practice.</p></div>
+      <div class="grid2 fade">
+        <div class="copy"><h3 style="font:30px var(--serif);font-weight:400">La Liga Filipina · 1892</h3><p>Rizal established La Liga Filipina in Manila on July 3, 1892. It promoted national unity, mutual assistance, education, commerce, and peaceful collective action. The organization reflected his belief that a stronger society could be built through cooperation and civic responsibility.</p><p>His arrest and deportation soon after its founding revealed the colonial government's suspicion of even peaceful organizing. The suppression of reformist activity helped intensify the political frustration already present in the country.</p></div>
+        <div class="copy"><h3 style="font:30px var(--serif);font-weight:400">Dapitan · 1892–1896</h3><p>In exile, Rizal practiced medicine, taught young people, conducted scientific work, improved local infrastructure, and engaged with the community. These activities show that his idea of nation-building included practical service, education, and public welfare.</p><p>Dapitan complicates the image of Rizal as only a writer or martyr. He continued to serve people even when removed from the political center of the colony.</p></div>
+      </div>
+      <div class="scene-list fade" style="margin-top:48px">
+        <article class="scene"><div class="tag">Novel · Noli Me Tangere</div><h3>The school that Ibarra wanted to build</h3><p>Ibarra's plan for a school represents the belief that education can help a community progress. The obstacles he faces show that even constructive projects can threaten those who benefit from ignorance and dependency.</p><div class="meaning"><b>Connection to Rizal:</b> His work as an educator and his advocacy of learning echo the novel's faith in education as a foundation for social improvement.</div></article>
+        <article class="scene"><div class="tag">Novel · Noli Me Tangere</div><h3>Elías challenges Ibarra</h3><p>Elías understands the suffering of ordinary people and is less confident that the powerful will voluntarily correct injustice. His exchanges with Ibarra dramatize the distance between gradual reform and urgent resistance.</p><div class="meaning"><b>Connection to Rizal:</b> The dialogue allows readers to confront the limits of reform without assuming that either character is a simple stand-in for the author.</div></article>
+        <article class="scene"><div class="tag">Novel · El Filibusterismo</div><h3>Simoun's lamp and the cost of revenge</h3><p>Simoun's explosive plan turns a social gathering into a potential site of mass violence. Isagani intervenes, preventing the catastrophe. The scene makes the moral cost of revenge impossible to ignore.</p><div class="meaning"><b>Connection to Rizal:</b> The novel explores revolutionary violence, but its tragic plot does not endorse indiscriminate destruction as a path to freedom.</div></article>
+        <article class="scene"><div class="tag">Historical event · 1896</div><h3>Rizal and the Katipunan uprising</h3><p>When the Katipunan's revolt began, Rizal was in the process of traveling to serve as a physician in Cuba. He was arrested, returned to Manila, and accused of supporting the rebellion. He denied involvement and opposed an uprising he considered premature.</p><div class="meaning"><b>Connection to the argument:</b> Rizal's influence on revolutionary nationalism was real, even though his own preferred method was not the armed revolt led by the Katipunan.</div></article>
+      </div>
+    </section>
+
+    <section class="section dark" id="legacy">
+      <div class="section-head fade"><div class="kicker">05 · The complicated legacy</div><h2>A reformist in method. Revolutionary in consequence.</h2><p class="lead">Rizal's historical significance lies partly in the gap between what he intended and what later generations drew from his work.</p></div>
+      <div class="legacy-grid fade">
+        <div class="legacy-item"><b>He exposed.</b><p>His novels made abuses, hypocrisy, and unequal power visible through memorable characters and situations.</p></div>
+        <div class="legacy-item"><b>He awakened.</b><p>His writing helped readers recognize shared experiences and imagine themselves as members of a wider Filipino community.</p></div>
+        <div class="legacy-item"><b>He organized.</b><p>La Liga Filipina translated civic ideals into a practical project of unity, cooperation, and mutual support.</p></div>
+        <div class="legacy-item"><b>He disagreed.</b><p>He did not support the Katipunan's 1896 uprising, which he considered premature and inadequately prepared.</p></div>
+        <div class="legacy-item"><b>He endured.</b><p>His trial and execution turned him into a martyr whose death intensified the emotional force of the independence struggle.</p></div>
+        <div class="legacy-item"><b>He remains.</b><p>His life invites continuing debate about education, citizenship, reform, resistance, and the responsibilities of intellectuals.</p></div>
+      </div>
+      <div class="pullquote fade" style="max-width:850px;margin:65px auto 0">Perhaps Rizal's most enduring revolution was not the one he planned, but the one his words helped others imagine.</div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-head fade"><div class="kicker">06 · References and further reading</div><h2>Follow the historical record</h2><p class="lead">This website is an interpretive student project. The references below provide historical context, biographical information, and access to Rizal's works. Novel scenes are interpreted as literature, not treated as documentary evidence.</p></div>
+      <div class="sources fade">
+        <article class="source"><span>Primary historical reference</span><br><a href="https://philhistoricsites.nhcp.gov.ph/registry_database/jose-rizal-1861-1896-9/" target="_blank" rel="noopener">National Historical Commission of the Philippines. “Jose Rizal (1861–1896).”</a><p>NHCP historical marker registry entry documenting key dates and biographical milestones.</p></article>
+        <article class="source"><span>Historical overview</span><br><a href="https://guides.loc.gov/world-of-1898/jose-rizal" target="_blank" rel="noopener">Library of Congress. “José Rizal.” World of 1898.</a><p>Biographical overview of Rizal's education, novels, reform activity, exile, and execution.</p></article>
+        <article class="source"><span>Historical interpretation</span><br><a href="https://blogs.loc.gov/law/2024/02/remembering-jose-rizal-filipino-revolutionary/" target="_blank" rel="noopener">Library of Congress. “Remembering José Rizal, Filipino Revolutionary.”</a><p>Discussion of Rizal's reform program and his place in the revolutionary era.</p></article>
+        <article class="source"><span>Biographical reference</span><br><a href="https://www.aao.org/biographies-detail/jose-rizal-md" target="_blank" rel="noopener">American Academy of Ophthalmology. “Rizal, Jose.”</a><p>Biographical account emphasizing Rizal's medical training and ophthalmological work.</p></article>
+        <article class="source"><span>Historical marker and local history</span><br><a href="https://philhistoricsites.nhcp.gov.ph/registry_database/jose-rizal-1861-1896-9/" target="_blank" rel="noopener">NHCP Historical Sites and Education Division. Rizal marker registry.</a><p>Official marker information on Rizal's birth, works, exile, and death.</p></article>
+        <article class="source"><span>Scholarly discussion</span><br><a href="https://pdfs.semanticscholar.org/77f9/8830b855cd90463777b75204c02bd50eb351.pdf" target="_blank" rel="noopener">Albela, Emmanuel Jeric A., and Antonio C. Hila. “Rizal, The Social Portraitist.”</a><p>Academic discussion of the novels as literary portraits of Philippine social realities.</p></article>
+        <article class="source"><span>Rizal's own writing</span><br><a href="https://www.gutenberg.org/ebooks/20228" target="_blank" rel="noopener">Rizal, José. <em>Noli Me Tangere</em>. Project Gutenberg.</a><p>Read the novel itself and examine Ibarra, Elías, and the social institutions represented in the story.</p></article>
+        <article class="source"><span>Rizal's own writing</span><br><a href="https://www.philippinefolklifemuseum.org/library/el-filibusterismo-english/" target="_blank" rel="noopener">Rizal, José. <em>El Filibusterismo</em>. English text, Philippine Folklife Museum Foundation.</a><p>Read the sequel and examine Simoun's conspiracy, the students' petition, and the ending.</p></article>
+        <article class="source"><span>Primary source · Rizal's defense</span><br><a href="https://upload.wikimedia.org/wikipedia/commons/4/4c/The_Philippines_a_century_hence_%28IA_philippinescentu00riza%29.pdf" target="_blank" rel="noopener">Rizal, José. “Rizal's Defence,” reproduced in historical collection.</a><p>Rizal's December 26, 1896 defense denying that he founded or participated in a revolutionary organization.</p></article>
+        <article class="source"><span>Historical context</span><br><a href="https://www.philippinefolklifemuseum.org/exhibitions/jose-rizal/" target="_blank" rel="noopener">Philippine Folklife Museum Foundation. “José Rizal.”</a><p>Context on La Liga Filipina, Dapitan, and the relationship between reform and revolution.</p></article>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:28px">Accessed December 2026. For formal submission, verify publication details and cite the specific editions or translations assigned in class. Page content is an original student-oriented synthesis and should be supplemented with direct quotations and page references from the course editions.</p>
+    </section>
+  </main>
+  <footer><strong>RIZAL. 1861—1896</strong><span>A PI 100 Creative Response Project · José Rizal's life, works, and legacy</span><span>Made for learning and historical reflection.</span></footer>
+  <script>
+    const progress=document.getElementById('progress');
+    window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%'});
+    const menu=document.getElementById('menu'),links=document.getElementById('navLinks');
+    menu.addEventListener('click',()=>links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
