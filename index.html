@@ -9,7 +9,8 @@
   <style>
     :root{--ink:#171b18;--paper:#f4f0e7;--cream:#e9e1d2;--red:#8f342d;--gold:#b58b4b;--muted:#6c6b62;--line:rgba(23,27,24,.16);--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit}button{font:inherit}.progress{position:fixed;z-index:30;top:0;left:0;height:3px;width:0;background:var(--gold)}
-    .nav{position:sticky;top:0;z-index:20;background:rgba(23,27,24,.96);color:#f4f0e7;display:flex;align-items:center;justify-content:space-between;padding:13px max(5vw,22px);gap:24px}.brand{font-family:var(--serif);font-size:18px;letter-spacing:.08em;white-space:nowrap}.brand span{color:#d5b77e}.nav-links{display:flex;gap:22px;align-items:center}.nav-links a{text-decoration:none;color:#e5dfd2;font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.82}.nav-links a:hover{color:#d5b77e;opacity:1}.menu{display:none;background:none;border:1px solid #777;color:white;padding:7px 11px}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(23,27,24,.97);color:#f4f0e7;display:flex;align-items:center;justify-content:space-between;padding:13px max(5vw,22px);gap:24px}.brand{font-family:var(--serif);font-size:18px;letter-spacing:.08em;white-space:nowrap}.brand span{color:#d5b77e}.nav-links{display:flex;gap:8px;align-items:center}.nav-links button{background:none;border:0;color:#e5dfd2;font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.82;padding:10px 13px;cursor:pointer}.nav-links button:hover,.nav-links button.active{color:#d5b77e;opacity:1;border-bottom:1px solid var(--gold)}.menu{display:none;background:none;border:1px solid #777;color:white;padding:7px 11px}
+    .tab-panel{display:none}.tab-panel.active{display:block}.tab-intro{padding:88px max(9vw,26px) 20px}.tab-intro h1{font:clamp(42px,6vw,72px)/1.05 var(--serif);font-weight:400;margin:12px 0}.profile-card{max-width:850px;margin:25px auto 80px;padding:45px;border:1px solid var(--line);background:#eee8dc;display:grid;grid-template-columns:170px 1fr;gap:35px;align-items:center}.profile-monogram{width:150px;height:150px;border-radius:50%;background:var(--ink);color:#e0c58e;display:grid;place-items:center;font:54px var(--serif)}.profile-card h2{font:38px var(--serif);font-weight:400;margin:0 0 8px}.profile-card p{color:#625f56}.profile-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.profile-meta span{border:1px solid var(--line);padding:7px 11px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.quiz-wrap{max-width:850px;margin:25px auto 90px;padding:0 26px}.quiz-card{background:#eee8dc;border:1px solid var(--line);padding:32px;margin-top:18px}.quiz-question{font:26px var(--serif);margin:0 0 20px}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quiz-options button{padding:14px;text-align:left;border:1px solid #c9bead;background:#f8f4eb;color:var(--ink);cursor:pointer}.quiz-options button:hover:not(:disabled){border-color:var(--red);background:#fff}.quiz-options button:disabled{cursor:default;opacity:.8}.quiz-options button.correct{background:#dce8d8;border-color:#55744e}.quiz-options button.wrong{background:#f0d9d5;border-color:#a34a40}.quiz-feedback{min-height:30px;margin:18px 0;color:var(--red);font-weight:bold}.quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.quiz-controls button{border:0;background:var(--red);color:white;padding:12px 18px;cursor:pointer}.quiz-score{font:20px var(--serif)}
     .hero{min-height:650px;background:linear-gradient(90deg,rgba(15,20,17,.94) 0%,rgba(15,20,17,.78) 48%,rgba(15,20,17,.38) 100%),url('https://upload.wikimedia.org/wikipedia/commons/c/c9/Jose_Rizal_full.jpg') center 24%/cover;color:#f4f0e7;display:flex;align-items:center;padding:100px max(9vw,28px);position:relative;overflow:hidden}.hero:after{content:"1861 — 1896";position:absolute;right:5vw;bottom:28px;font:clamp(24px,4vw,54px) var(--serif);color:rgba(255,255,255,.18);letter-spacing:.08em}.hero-inner{max-width:780px}.eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:bold}.hero h1{font:clamp(48px,8vw,100px)/.98 var(--serif);font-weight:400;margin:22px 0}.hero h1 em{color:#d6b77e;font-weight:400}.hero p{max-width:620px;color:#e1ded5;font:18px/1.8 var(--serif)}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-block;text-decoration:none;padding:13px 20px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;border:1px solid #d2b77e;color:#f4f0e7}.btn.primary{background:#8f342d;border-color:#8f342d}.btn:hover{transform:translateY(-2px);transition:.2s}
     .section{padding:100px max(9vw,26px)}.section.dark{background:var(--ink);color:var(--paper)}.section.red{background:#7d302b;color:#f7f0e6}.section-head{max-width:760px;margin-bottom:54px}.kicker{color:var(--red);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:bold}.dark .kicker,.red .kicker{color:#d8b97d}.section h2{font:clamp(36px,5vw,62px)/1.08 var(--serif);font-weight:400;margin:12px 0 18px}.lead{font:20px/1.7 var(--serif);color:var(--muted)}.dark .lead,.red .lead{color:#d7d1c5}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.copy p{margin:0 0 18px}.pullquote{font:clamp(24px,3vw,35px)/1.35 var(--serif);border-left:3px solid var(--gold);padding:6px 0 6px 25px;margin:28px 0;color:var(--red)}.dark .pullquote,.red .pullquote{color:#e3c78e}
     .thesis{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}.thesis-card{padding:35px;border:1px solid var(--line);background:rgba(255,255,255,.28)}.thesis-card strong{display:block;font:28px var(--serif);margin-bottom:12px}.thesis-card p{color:var(--muted);margin:0}
@@ -32,7 +33,7 @@
     <a class="brand" href="#home" style="text-decoration:none">RIZAL<span>.</span>1861</a>
     <button class="menu" id="menu" aria-label="Toggle navigation">MENU</button>
     <div class="nav-links" id="navLinks">
-      <a href="#argument">The Argument</a><a href="#life">Life</a><a href="#novels">The Novels</a><a href="#turning-point">The Turning Point</a><a href="#legacy">Legacy</a><a href="#sources">Sources</a>
+      <button class="active" data-tab="discussions">Main Discussions</button><button data-tab="quiz">Quiz / Game</button><button data-tab="profile">My Profile</button><button data-tab="sources">Sources</button>
     </div>
   </nav>
   <header class="hero" id="home">
@@ -45,6 +46,7 @@
   </header>
 
   <main>
+    <div class="tab-panel active" id="tab-discussions">
     <section class="section" id="argument">
       <div class="section-head fade"><div class="kicker">01 · Central idea</div><h2>Did Rizal become a revolutionary?</h2><p class="lead">The answer depends on what we mean by revolution. Rizal's political methods remained largely reformist, but the impact of his ideas reached far beyond reform.</p></div>
       <div class="thesis fade">
@@ -113,6 +115,19 @@
       <div class="pullquote fade" style="max-width:850px;margin:65px auto 0">Perhaps Rizal's most enduring revolution was not the one he planned, but the one his words helped others imagine.</div>
     </section>
 
+    </div>
+
+    <section class="tab-panel" id="tab-quiz">
+      <div class="tab-intro"><div class="kicker">Test your understanding</div><h1>Rizal challenge</h1><p class="lead">Answer questions about Rizal's life, novels, and ideas. See your score at the end.</p></div>
+      <div class="quiz-wrap"><div class="quiz-controls"><span class="quiz-score" id="quiz-progress">Question 1 of 8</span><span class="quiz-score" id="quiz-score">Score: 0</span></div><div class="quiz-card"><p class="quiz-question" id="quiz-question"></p><div class="quiz-options" id="quiz-options"></div><p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p><div class="quiz-controls"><span id="quiz-explanation" style="color:var(--muted);font-size:13px"></span><button id="quiz-next" disabled>Next question</button></div></div></div>
+    </section>
+
+    <section class="tab-panel" id="tab-profile">
+      <div class="tab-intro"><div class="kicker">About the creator</div><h1>The person behind the project</h1><p class="lead">A student perspective on José Rizal's life, literature, and continuing influence.</p></div>
+      <div class="profile-card"><div class="profile-monogram">D</div><div><div class="kicker">Project creator</div><h2>Dennrick Delos Santos</h2><p>Known as <b>“Denn”</b>. This website was created as a PI 100 creative response exploring the relationship between José Rizal's reformist ideals and the revolutionary influence of his writings.</p><p>The project brings together biographical milestones, literary interpretation, and historical context to encourage a closer reading of Rizal beyond the familiar image of a national hero.</p><div class="profile-meta"><span>PI 100 · Z</span><span>BS Mathematics</span><span>University of the Philippines Baguio</span></div></div></div>
+    </section>
+
+    <section class="tab-panel" id="tab-sources">
     <section class="section" id="sources">
       <div class="section-head fade"><div class="kicker">06 · References and further reading</div><h2>Follow the historical record</h2><p class="lead">This website is an interpretive student project. The references below provide historical context, biographical information, and access to Rizal's works. Novel scenes are interpreted as literature, not treated as documentary evidence.</p></div>
       <div class="sources fade">
@@ -129,6 +144,7 @@
       </div>
       <p style="font-size:12px;color:var(--muted);margin-top:28px">Accessed December 2026. For formal submission, verify publication details and cite the specific editions or translations assigned in class. Page content is an original student-oriented synthesis and should be supplemented with direct quotations and page references from the course editions.</p>
     </section>
+    </section>
   </main>
   <footer><strong>RIZAL. 1861—1896</strong><span>A PI 100 Creative Response Project · José Rizal's life, works, and legacy</span><span>Made for learning and historical reflection.</span></footer>
   <script>
@@ -136,9 +152,26 @@
     window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%'});
     const menu=document.getElementById('menu'),links=document.getElementById('navLinks');
     menu.addEventListener('click',()=>links.classList.toggle('open'));
-    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+    const tabButtons=document.querySelectorAll('[data-tab]');
+    tabButtons.forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.remove('active'));tabButtons.forEach(item=>item.classList.remove('active'));document.getElementById('tab-'+button.dataset.tab).classList.add('active');button.classList.add('active');links.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}));
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
     document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+    const questions=[
+      {q:'In which year was José Rizal born?',a:['1856','1861','1872','1887'],c:1,e:'Rizal was born on June 19, 1861, in Calamba, Laguna.'},
+      {q:'Which event deeply affected the political consciousness of Rizal’s generation in 1872?',a:['The execution of GOMBURZA','The founding of La Liga Filipina','The publication of Noli Me Tangere','The Cry of Pugad Lawin'],c:0,e:'The execution of Fathers Gómez, Burgos, and Zamora became a defining event.'},
+      {q:'Where was Noli Me Tangere first published in 1887?',a:['Madrid','Paris','Berlin','Ghent'],c:2,e:'Noli Me Tangere was published in Berlin in 1887.'},
+      {q:'Who is the central character who returns as Simoun in El Filibusterismo?',a:['Basilio','Crisóstomo Ibarra','Isagani','Elias'],c:1,e:'Ibarra returns in the sequel under the identity of Simoun.'},
+      {q:'What civic organization did Rizal establish in 1892?',a:['Katipunan','La Solidaridad','La Liga Filipina','Propaganda Movement'],c:2,e:'Rizal founded La Liga Filipina in Manila in July 1892.'},
+      {q:'Where was Rizal exiled from 1892 to 1896?',a:['Cebu','Dapitan','Hong Kong','Madrid'],c:1,e:'Rizal spent his years of exile in Dapitan, Mindanao.'},
+      {q:'Which statement best describes Rizal’s position toward the 1896 Katipunan uprising?',a:['He led the uprising','He supported immediate armed revolt','He opposed it as premature','He became president of the Katipunan'],c:2,e:'Rizal denied involvement and considered the uprising premature.'},
+      {q:'What is the key distinction in this project’s central argument?',a:['Rizal wrote no political works','Rizal personally led the revolution','Rizal’s reformist methods differed from the revolutionary influence of his writings','Rizal rejected education as a path to change'],c:2,e:'His preferred methods were reformist, while his writings helped shape revolutionary nationalism.'}
+    ];
+    let qi=0,score=0,answered=false;
+    const qEl=document.getElementById('quiz-question'),opts=document.getElementById('quiz-options'),feedback=document.getElementById('quiz-feedback'),explanation=document.getElementById('quiz-explanation'),next=document.getElementById('quiz-next');
+    function renderQuestion(){const item=questions[qi];answered=false;document.getElementById('quiz-progress').textContent='Question '+(qi+1)+' of '+questions.length;document.getElementById('quiz-score').textContent='Score: '+score;qEl.textContent=item.q;opts.innerHTML='';feedback.textContent='';explanation.textContent='';next.disabled=true;next.textContent=qi===questions.length-1?'See results':'Next question';item.a.forEach((answer,index)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+index)+'. '+answer;b.addEventListener('click',()=>chooseAnswer(index));opts.appendChild(b);});}
+    function chooseAnswer(index){if(answered)return;answered=true;const item=questions[qi];[...opts.children].forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('correct');else if(i===index)b.classList.add('wrong');});if(index===item.c){score++;feedback.textContent='That’s right!';}else{feedback.textContent='Not quite. The correct answer is '+item.a[item.c]+'.';}explanation.textContent=item.e;document.getElementById('quiz-score').textContent='Score: '+score;next.disabled=false;}
+    next.addEventListener('click',()=>{if(!answered)return;if(qi<questions.length-1){qi++;renderQuestion();}else{qEl.textContent='You completed the Rizal challenge!';opts.innerHTML='';feedback.textContent='Your final score: '+score+' out of '+questions.length+'.';explanation.textContent=score>=7?'Excellent work. You have a strong grasp of the key ideas.':score>=5?'Good effort. Review the discussions to strengthen your understanding.':'Keep exploring the discussions and give it another try.';next.textContent='Play again';next.disabled=false;next.onclick=()=>{qi=0;score=0;next.onclick=null;renderQuestion();};}});
+    renderQuestion();
   </script>
 </body>
 </html>
